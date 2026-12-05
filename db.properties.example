@@ -1,0 +1,4 @@
+# Salin file ini menjadi db.properties lalu sesuaikan nilainya.
+db.url=jdbc:postgresql://localhost:5432/kursusku
+db.user=postgres
+db.password=ganti_dengan_password_anda

@@ -1,0 +1,22 @@
+# Konfigurasi lokal (berisi password database)
+db.properties
+
+# Hasil build
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Backup database dan file sistem
+*.dump
+*.backup
+*_backup.sql
+backup/
+*.log
+Thumbs.db
+.DS_Store

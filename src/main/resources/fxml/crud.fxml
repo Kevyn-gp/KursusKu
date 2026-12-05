@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tata letak bersama semua halaman data. Controller dipasang dari Java (lihat CrudPage). -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    <top>
+        <VBox spacing="10">
+            <BorderPane.margin>
+                <Insets bottom="14"/>
+            </BorderPane.margin>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <VBox spacing="2">
+                <Label fx:id="titleLabel" styleClass="title"/>
+                <Label fx:id="subtitleLabel" styleClass="muted"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Cari..." prefWidth="220"/>
+        </HBox>
+            <ScrollPane fitToWidth="true" maxHeight="110" hbarPolicy="NEVER"
+                        visible="${noticeBox.visible}" managed="${noticeBox.visible}">
+                <VBox fx:id="noticeBox" spacing="6"/>
+            </ScrollPane>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="8" styleClass="card, table-card">
+            <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+        </VBox>
+    </center>
+    <right>
+        <VBox spacing="10" prefWidth="300" minWidth="300" styleClass="card, form-card">
+            <BorderPane.margin>
+                <Insets left="16"/>
+            </BorderPane.margin>
+            <Label fx:id="formTitleLabel" styleClass="subtitle"/>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                <VBox fx:id="formBox" spacing="6">
+                    <padding>
+                        <Insets right="6" bottom="6" left="2"/>
+                    </padding>
+                </VBox>
+            </ScrollPane>
+            <Label fx:id="errorLabel" wrapText="true" minHeight="-Infinity" styleClass="error"/>
+            <Button fx:id="saveButton" onAction="#handleSave" styleClass="primary" maxWidth="Infinity"/>
+            <HBox spacing="8">
+                <Button fx:id="newButton" text="Data baru" onAction="#handleNew" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="deleteButton" text="Hapus" onAction="#handleDelete" styleClass="danger" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>
